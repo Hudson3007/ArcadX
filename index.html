@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArcadX: 1000-in-1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#F4C2F4',     // Pastel Pink/Lavender
+            'secondary': '#AEE3F5',   // Pastel Blue
+            'dark-bg': '#2B3044',     // Deep Navy
+            'light-bg': '#FCF9EA',    // Soft Cream
+            'light-card': '#FFFFFF',
+            'dark-card': '#3A405A',     // Lighter shade of dark-bg
+            'light-nav': 'rgba(252, 249, 234, 0.85)', // Matches light-bg with blur
+            'dark-nav': 'rgba(43, 48, 68, 0.85)',   // Matches dark-bg with blur
+          },
+          fontFamily: {
+            orbitron: ['Orbitron', 'sans-serif'],
+            poppins: ['Poppins', 'sans-serif'],
+          },
+          animation: {
+            'pulse-glow': 'pulse-glow 3s infinite ease-in-out',
+            'slide-in': 'slide-in 0.5s ease-out forwards',
+          },
+          keyframes: {
+            'pulse-glow': {
+              '0%, 100%': { filter: 'drop-shadow(0 0 5px rgba(244, 194, 244, 0.4))', transform: 'scale(1)' },
+              '50%': { filter: 'drop-shadow(0 0 15px rgba(244, 194, 244, 0.7))', transform: 'scale(1.01)' },
+            },
+            'slide-in': {
+              '0%': { transform: 'translateY(20px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+          },
+          textShadow: {
+            DEFAULT: '0 2px 4px rgba(0, 0, 0, 0.5)',
+          },
+        },
+      },
+      plugins: [
+        function({ addUtilities }) {
+          addUtilities({
+            '.text-shadow': {
+              textShadow: '0 2px 4px rgba(0, 0, 0, 0.5)',
+            },
+          })
+        }
+      ],
+    }
+    </script>
+    <style>
+      body {
+        -webkit-tap-highlight-color: transparent;
+      }
+    </style>
+</head>
+<body class="bg-light-bg dark:bg-dark-bg">
+    <div id="root"></div>
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://aistudiocdn.com/react@^19.2.0",
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+        "react/": "https://aistudiocdn.com/react@^19.2.0/"
+      }
+    }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
